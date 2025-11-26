@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReRoot - Revitalizing Cameroonian Languages through AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --forest-green: #2E8B57;
+            --gold: #D4AF37;
+            --brown: #8B4513;
+            --beige: #F5F5DC;
+            --dark-green: #1a5c3a;
+            --light-gold: #f0d77c;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--forest-green), var(--dark-green));
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--gold);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--forest-green) 0%, var(--dark-green) 100%);
+            color: white;
+            padding: 150px 2rem 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><path d="M50 10 L90 90 L10 90 Z" fill="rgba(212,175,55,0.1)"/></svg>') repeat;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero .tagline {
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--dark-green);
+            font-weight: bold;
+        }
+
+        .btn-primary:hover {
+            background: var(--light-gold);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212,175,55,0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--forest-green);
+        }
+
+        /* Stats Section */
+        .stats {
+            background: var(--beige);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-item {
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            color: var(--forest-green);
+            font-weight: bold;
+        }
+
+        .stat-label {
+            color: var(--brown);
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Mode Toggle */
+        .mode-toggle {
+            background: white;
+            padding: 1rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .mode-btn {
+            padding: 0.8rem 1.5rem;
+            border: 2px solid var(--forest-green);
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .mode-btn.active {
+            background: var(--forest-green);
+            color: white;
+        }
+
+        .ai-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-left: 0.5rem;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 5px rgba(102, 126, 234, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(102, 126, 234, 0.8); }
+        }
+
+        /* Translation Engine */
+        .translator {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .translator h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--forest-green);
+            margin-bottom: 3rem;
+        }
+
+        .translator-interface {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .search-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .input-group label {
+            font-weight: 600;
+            color: var(--brown);
+        }
+
+        .input-group input,
+        .input-group select {
+            padding: 1rem;
+            border: 2px solid var(--beige);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: var(--forest-green);
+        }
+
+        .search-button {
+            grid-column: 1 / -1;
+            padding: 1.2rem;
+            background: var(--forest-green);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .search-button:hover {
+            background: var(--dark-green);
+            transform: translateY(-2px);
+        }
+
+        .search-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        /* Results Display */
+        .results {
+            margin-top: 2rem;
+            min-height: 200px;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, var(--beige) 0%, white 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 5px solid var(--gold);
+            margin-bottom: 1rem;
+            animation: slideIn 0.5s ease;
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .original-word {
+            font-size: 1.5rem;
+            color: var(--brown);
+            font-weight: 600;
+        }
+
+        .favorite-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .favorite-btn:hover {
+            transform: scale(1.2);
+        }
+
+        .translation-display {
+            margin: 2rem 0;
+        }
+
+        .translated-word {
+            font-size: 3rem;
+            color: var(--forest-green);
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .phonetic {
+            font-size: 1.5rem;
+            color: var(--brown);
+            font-style: italic;
+        }
+
+        .audio-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .play-button {
+            width: 60px;
+            height: 60px;
+            background: var(--gold);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            font-size: 1.5rem;
+        }
+
+        .play-button:hover {
+            background: var(--light-gold);
+            transform: scale(1.1);
+        }
+
+        .audio-visualizer {
+            flex: 1;
+            height: 60px;
+            background: var(--beige);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            padding: 0 1rem;
+        }
+
+        .audio-bar {
+            width: 4px;
+            height: 20px;
+            background: var(--forest-green);
+            border-radius: 2px;
+            transition: height 0.1s;
+        }
+
+        .audio-bar.active {
+            animation: audioWave 0.5s ease-in-out infinite;
+        }
+
+        @keyframes audioWave {
+            0%, 100% { height: 20px; }
+            50% { height: 40px; }
+        }
+
+        .example-sentence {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            border-left: 3px solid var(--forest-green);
+        }
+
+        .example-sentence strong {
+            color: var(--forest-green);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .cultural-context {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+        }
+
+        .cultural-context strong {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        /* AI Chat Assistant */
+        .ai-assistant {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+            border: 2px solid var(--gold);
+        }
+
+        .ai-assistant h3 {
+            color: var(--forest-green);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .chat-input-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid var(--beige);
+            border-radius: 10px;
+            font-size: 1rem;
+        }
+
+        .chat-send-btn {
+            padding: 1rem 2rem;
+            background: var(--forest-green);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .chat-send-btn:hover {
+            background: var(--dark-green);
+        }
+
+        .chat-response {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: var(--beige);
+            border-radius: 10px;
+        }
+
+        /* Word of the Day */
+        .word-of-day {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--light-gold) 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .word-of-day-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .word-of-day h2 {
+            color: var(--forest-green);
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Learning Features */
+        .learning-section {
+            padding: 4rem 2rem;
+            background: var(--beige);
+        }
+
+        .learning-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--forest-green);
+            margin-bottom: 3rem;
+        }
+
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: var(--forest-green);
+            margin-bottom: 1rem;
+        }
+
+        /* Team Section */
+        .team {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .team h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--forest-green);
+            margin-bottom: 3rem;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .team-member {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+        }
+
+        .team-avatar {
+            width: 120px;
+            height: 120px;
+            background: var(--gold);
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        .team-member h3 {
+            color: var(--forest-green);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-green);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 2rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--gold);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Loading State */
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: var(--forest-green);
+        }
+
+        .spinner {
+            border: 4px solid var(--beige);
+            border-top: 4px solid var(--forest-green);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--brown);
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .tagline {
+                font-size: 1.2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .search-controls {
+                grid-template-columns: 1fr;
+            }
+
+            .translator-interface {
+                padding: 1.5rem;
+            }
+
+            .translated-word {
+                font-size: 2rem;
+            }
+
+            .audio-controls {
+                flex-direction: column;
+            }
+
+            .mode-toggle {
+                flex-direction: column;
+            }
+
+            .chat-input-group {
+                flex-direction: column;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .category-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: var(--forest-green);
+            color: white;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">🌍 ReRoot</div>
+            <ul class="nav-links">
+                <li><a href="#translator">Translator</a></li>
+                <li><a href="#learn">Learn</a></li>
+                <li><a href="#team">Team</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="tagline">Revitalizing Cameroonian Languages through AI</div>
+            <h1>Preserving Our Heritage, One Word at a Time</h1>
+            <p>270 Cameroonian languages are fading. We're using AI to bring them back to life.</p>
+            <div class="cta-buttons">
+                <a href="#translator" class="btn btn-primary">Try Translator</a>
+                <a href="#learn" class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-number">270+</div>
+                <div class="stat-label">Languages at Risk</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">7%</div>
+                <div class="stat-label">Critically Endangered</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number"><20%</div>
+                <div class="stat-label">Youth Fluency Rate</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Words Available</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Translator Section -->
+    <section id="translator" class="translator">
+        <h2>🔍 Interactive Translation Engine</h2>
+        
+        <!-- Mode Toggle -->
+        <div class="mode-toggle">
+            <button class="mode-btn active" id="staticModeBtn">
+                📚 Static Database
+            </button>
+            <button class="mode-btn" id="aiModeBtn">
+                🤖 AI-Powered <span class="ai-badge">LIVE</span>
+            </button>
+        </div>
+
+        <div class="translator-interface">
+            <div class="search-controls">
+                <div class="input-group">
+                    <label for="searchInput">Enter Word or Phrase</label>
+                    <input type="text" id="searchInput" placeholder="e.g., hello, thank you, mother...">
+                </div>
+                <div class="input-group">
+                    <label for="targetLanguage">Target Language</label>
+                    <select id="targetLanguage">
+                        <option value="bamileke">Bamiléké</option>
+                        <option value="ewondo">Ewondo</option>
+                        <option value="duala">Duala</option>
+                        <option value="pidgin">Cameroonian Pidgin</option>
+                        <option value="basaa">Basaa</option>
+                    </select>
+                </div>
+                <button class="search-button" id="searchBtn">
+                    🔍 Translate
+                </button>
+            </div>
+
+            <div id="results" class="results">
+                <div class="empty-state">
+                    <div class="empty-state-icon">💬</div>
+                    <h3>Start Your Language Journey</h3>
+                    <p>Enter a word above to see its translation, hear pronunciation, and learn with examples!</p>
+                    <p style="margin-top: 1rem; color: var(--forest-green); font-weight: 600;">
+                        Try: hello, thank you, mother, father, water, or food
+                    </p>
+                </div>
+            </div>
+
+            <!-- AI Assistant -->
+            <div class="ai-assistant" id="aiAssistant" style="display: none;">
+                <h3>🤖 AI Language Assistant <span class="ai-badge">Powered by Claude</span></h3>
+                <p>Ask me anything about Cameroonian languages, culture, or get help with pronunciation!</p>
+                <div class="chat-input-group">
+                    <input type="text" class="chat-input" id="chatInput" placeholder="Ask about language history, cultural context, or pronunciation tips...">
+                    <button class="chat-send-btn" id="chatSendBtn">Send</button>
+                </div>
+                <div id="chatResponse" class="chat-response hidden"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Word of the Day -->
+    <section class="word-of-day">
+        <div class="word-of-day-container">
+            <h2>✨ Word of the Day</h2>
+            <div class="translated-word">Mə̀tsɛ̀</div>
+            <div class="phonetic">(muh-tsay)</div>
+            <p style="margin-top: 1rem; font-size: 1.2rem; color: var(--brown);">
+                <strong>Bamiléké:</strong> Hello
+            </p>
+            <button class="btn btn-primary" style="margin-top: 1.5rem;" onclick="speakWord('hello')">
+                🔊 Listen
+            </button>
+        </div>
+    </section>
+
+    <!-- Learning Features -->
+    <section id="learn" class="learning-section">
+        <h2>🎓 Learn & Practice</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Interactive Flashcards</h3>
+                <p>Master vocabulary with our spaced repetition system</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎤</div>
+                <h3>Pronunciation Practice</h3>
+                <p>Record yourself and compare with native speakers</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Progress Tracking</h3>
+                <p>Monitor your learning journey with detailed analytics</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h3>Achievements</h3>
+                <p>Earn badges and maintain learning streaks</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">❤️</div>
+                <h3>Favorites System</h3>
+                <p>Save and organize words for quick review</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3>AI-Powered Learning</h3>
+                <p>Get personalized cultural context and explanations</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="team">
+        <h2>👥 Meet Tech-Titans</h2>
+        <div class="team-grid">
+            <div class="team-member">
+                <div class="team-avatar">👨‍💻</div>
+                <h3>Blaise Anjeh</h3>
+                <p>AI/ML Engineer</p>
+            </div>
+            <div class="team-member">
+                <div class="team-avatar">👨‍💻</div>
+                <h3>Joel Fombin</h3>
+                <p>Full-Stack Developer</p>
+            </div>
+            <div class="team-member">
+                <div class="team-avatar">👨‍💻</div>
+                <h3>Nkouonlack Niels</h3>
+                <p>UX/Cultural Researcher</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <h3>Join the Movement</h3>
+            <p>Help us preserve Cameroon's linguistic heritage for future generations</p>
+            <div class="social-links">
+                <a href="#">📧</a>
+                <a href="#">🐦</a>
+                <a href="#">📱</a>
+                <a href="#">💼</a>
+            </div>
+            <p style="margin-top: 2rem; opacity: 0.8;">
+                © 2025 ReRoot | Tech-Titans | Preserving Languages, Connecting Cultures
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Comprehensive Language Database
+        const languageDatabase = {
+            "hello": {
+                "bamileke": { translation: "Mə̀tsɛ̀", phonetic: "muh-tsay", example: "Mə̀tsɛ̀, nə̀ nʉ́ə̄ - Hello, how are you?", category: "greetings" },
+                "ewondo": { translation: "Mbolo", phonetic: "m-boh-loh", example: "Mbolo, ó sɛ́n? - Hello, how are you?", category: "greetings" },
+                "duala": { translation: "Mbolo", phonetic: "m-boh-loh", example: "Mbolo moto - Hello person", category: "greetings" },
+                "pidgin": { translation: "How na", phonetic: "how nah", example: "How na, you di kam? - Hello, how are you?", category: "greetings" },
+                "basaa": { translation: "Mbolo", phonetic: "m-boh-loh", example: "Mbolo njɛ́ - Hello friend", category: "greetings" }
+            },
+            "thank you": {
+                "bamileke": { translation: "Kàmə̀", phonetic: "kah-muh", example: "Kàmə̀ nshîə - Thank you very much", category: "greetings" },
+                "ewondo": { translation: "Akiba", phonetic: "ah-kee-bah", example: "Akiba mininga - Thank you very much", category: "greetings" },
+                "duala": { translation: "Masè", phonetic: "mah-seh", example: "Masè ó - Thank you", category: "greetings" },
+                "pidgin": { translation: "Tanki", phonetic: "tan-kee", example: "Tanki plenty - Thank you very much", category: "greetings" },
+                "basaa": { translation: "Nɛm", phonetic: "nem", example: "Nɛm nu - Thank you", category: "greetings" }
+            },
+            "goodbye": {
+                "bamileke": { translation: "Kə̀tsɛ̀", phonetic: "kuh-tsay", example: "Kə̀tsɛ̀ nfəntə - Goodbye, see you later", category: "greetings" },
+                "ewondo": { translation: "Oya", phonetic: "oh-yah", example: "Oya, asu ne - Goodbye, see you", category: "greetings" },
+                "duala": { translation: "Séé", phonetic: "seh-eh", example: "Séé mudi - Goodbye friend", category: "greetings" },
+                "pidgin": { translation: "A di go", phonetic: "ah dee goh", example: "A di go, wi go si - I'm going, we'll see", category: "greetings" },
+                "basaa": { translation: "Kɛ́ nyɛ́", phonetic: "keh nyeh", example: "Kɛ́ nyɛ́ mbog - Goodbye, go well", category: "greetings" }
+            },
+            "mother": {
+                "bamileke": { translation: "Mə̀ù", phonetic: "muh-oo", example: "Mə̀ù pɨ́ là - My mother is here", category: "family" },
+                "ewondo": { translation: "Nga", phonetic: "ngah", example: "Nga wam - My mother", category: "family" },
+                "duala": { translation: "Mboa", phonetic: "m-bwah", example: "Mboa nam - My mother", category: "family" },
+                "pidgin": { translation: "Mama", phonetic: "mah-mah", example: "Ma mama di house - My mother is home", category: "family" },
+                "basaa": { translation: "Ngô", phonetic: "ngoh", example: "Ngô njɛm - My mother", category: "family" }
+            },
+            "father": {
+                "bamileke": { translation: "Tà", phonetic: "tah", example: "Tà pɨ́ kɔ́ - My father went", category: "family" },
+                "ewondo": { translation: "Tara", phonetic: "tah-rah", example: "Tara wam - My father", category: "family" },
+                "duala": { translation: "Papa", phonetic: "pah-pah", example: "Papa nam - My father", category: "family" },
+                "pidgin": { translation: "Papa", phonetic: "pah-pah", example: "Ma papa na big man - My father is important", category: "family" },
+                "basaa": { translation: "Taa", phonetic: "tah", example: "Taa njɛm - My father", category: "family" }
+            },
+            "water": {
+                "bamileke": { translation: "Màtsi", phonetic: "mah-tsee", example: "Màtsi yì ntə̀ŋ - The water is cold", category: "food" },
+                "ewondo": { translation: "Mendim", phonetic: "men-deem", example: "Mendim me firi - Cold water", category: "food" },
+                "duala": { translation: "Madiba", phonetic: "mah-dee-bah", example: "Madiba ma nyolo - Clean water", category: "food" },
+                "pidgin": { translation: "Wata", phonetic: "wah-tah", example: "Gi mi wata - Give me water", category: "food" },
+                "basaa": { translation: "Mɛyəŋ", phonetic: "meh-yung", example: "Mɛyəŋ i fɔɔ - Fresh water", category: "food" }
+            },
+            "food": {
+                "bamileke": { translation: "Njù", phonetic: "njoo", example: "Njù yì nə̀ - The food is good", category: "food" },
+                "ewondo": { translation: "Bidya", phonetic: "bee-dyah", example: "Bidya bi nyɔ - Good food", category: "food" },
+                "duala": { translation: "Diya", phonetic: "dee-yah", example: "Diya di bwam - Delicious food", category: "food" },
+                "pidgin": { translation: "Chop", phonetic: "chop", example: "Da chop sweet - That food is delicious", category: "food" },
+                "basaa": { translation: "Liɓaa", phonetic: "lee-bah", example: "Liɓaa li nɛm - My food", category: "food" }
+            },
+            "child": {
+                "bamileke": { translation: "Muə̀", phonetic: "mwuh", example: "Muə̀ yì là - The child is here", category: "family" },
+                "ewondo": { translation: "Mon", phonetic: "mohn", example: "Mon wam - My child", category: "family" },
+                "duala": { translation: "Mona", phonetic: "moh-nah", example: "Mona nam - My child", category: "family" },
+                "pidgin": { translation: "Pikin", phonetic: "pee-kin", example: "Ma pikin don big - My child has grown", category: "family" },
+                "basaa": { translation: "Muñ", phonetic: "moon", example: "Muñ njɛm - My child", category: "family" }
+            },
+            "friend": {
+                "bamileke": { translation: "Ndzə̀", phonetic: "n-dzuh", example: "Ndzə̀ yàm - My friend", category: "social" },
+                "ewondo": { translation: "Nkɔbɔ", phonetic: "n-koh-boh", example: "Nkɔbɔ wam - My friend", category: "social" },
+                "duala": { translation: "Mudi", phonetic: "moo-dee", example: "Mudi nam - My friend", category: "social" },
+                "pidgin": { translation: "Padi", phonetic: "pah-dee", example: "Na ma padi - That's my friend", category: "social" },
+                "basaa": { translation: "Njɛ́", phonetic: "njeh", example: "Njɛ́ njɛm - My friend", category: "social" }
+            },
+            "love": {
+                "bamileke": { translation: "Njyə̀", phonetic: "n-jyuh", example: "Mə̀ njyə̀ wò - I love you", category: "emotions" },
+                "ewondo": { translation: "Zara", phonetic: "zah-rah", example: "Ma zara wo - I love you", category: "emotions" },
+                "duala": { translation: "Pɛndɛ", phonetic: "pen-deh", example: "Na pɛndɛ o - I love you", category: "emotions" },
+                "pidgin": { translation: "Laik", phonetic: "like", example: "A laik yu well well - I love you very much", category: "emotions" },
+                "basaa": { translation: "Lɛm", phonetic: "lem", example: "Ŋ lɛm we - I love you", category: "emotions" }
+            },
+            "house": {
+                "bamileke": { translation: "Nduə̀", phonetic: "n-dwuh", example: "Nduə̀ yàm - My house", category: "places" },
+                "ewondo": { translation: "Nda", phonetic: "n-dah", example: "Nda wam - My house", category: "places" },
+                "duala": { translation: "Ndabo", phonetic: "n-dah-boh", example: "Ndabo nam - My house", category: "places" },
+                "pidgin": { translation: "Haus", phonetic: "house", example: "Ma haus big - My house is big", category: "places" },
+                "basaa": { translation: "Ndaɓ", phonetic: "n-dab", example: "Ndaɓ njɛm - My house", category: "places" }
+            },
+            "yes": {
+                "bamileke": { translation: "Èɛ̀ɛ̀", phonetic: "eh-eh-eh", example: "Èɛ̀ɛ̀, mə̀ gə̀ - Yes, I will go", category: "common" },
+                "ewondo": { translation: "Ɛ́ɛ́", phonetic: "eh-eh", example: "Ɛ́ɛ́, me ké - Yes, I will go", category: "common" },
+                "duala": { translation: "Ɛhɛ", phonetic: "eh-heh", example: "Ɛhɛ, na pukɛ - Yes, I will go", category: "common" },
+                "pidgin": { translation: "Yes", phonetic: "yes", example: "Yes, a go kam - Yes, I will come", category: "common" },
+                "basaa": { translation: "Ɛɛ", phonetic: "eh-eh", example: "Ɛɛ, ŋ kɛ - Yes, I will go", category: "common" }
+            },
+            "no": {
+                "bamileke": { translation: "Aa", phonetic: "ah-ah", example: "Aa, mə̀ kâ gə̀ - No, I won't go", category: "common" },
+                "ewondo": { translation: "Ayi", phonetic: "ah-yee", example: "Ayi, me ké si - No, I won't go", category: "common" },
+                "duala": { translation: "Tɛ", phonetic: "teh", example: "Tɛ, na pukɛ si - No, I won't go", category: "common" },
+                "pidgin": { translation: "No", phonetic: "no", example: "No, a no go kam - No, I won't come", category: "common" },
+                "basaa": { translation: "Aayi", phonetic: "ah-yee", example: "Aayi, ŋ kɛ ki - No, I won't go", category: "common" }
+            }
+        };
+
+        // Current mode: 'static' or 'ai'
+        let currentMode = 'static';
+        let isFavorite = false;
+
+        // Mode Toggle
+        document.getElementById('staticModeBtn').addEventListener('click', () => {
+            currentMode = 'static';
+            document.getElementById('staticModeBtn').classList.add('active');
+            document.getElementById('aiModeBtn').classList.remove('active');
+            document.getElementById('aiAssistant').style.display = 'none';
+            clearResults();
+        });
+
+        document.getElementById('aiModeBtn').addEventListener('click', () => {
+            currentMode = 'ai';
+            document.getElementById('aiModeBtn').classList.add('active');
+            document.getElementById('staticModeBtn').classList.remove('active');
+            document.getElementById('aiAssistant').style.display = 'block';
+            clearResults();
+        });
+
+        // Search functionality
+        document.getElementById('searchBtn').addEventListener('click', handleSearch);
+        document.getElementById('searchInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleSearch();
+        });
+
+        async function handleSearch() {
+            const searchInput = document.getElementById('searchInput').value.trim().toLowerCase();
+            const targetLanguage = document.getElementById('targetLanguage').value;
+            const resultsDiv = document.getElementById('results');
+            const searchBtn = document.getElementById('searchBtn');
+
+            if (!searchInput) {
+                showError('Please enter a word or phrase to translate.');
+                return;
+            }
+
+            // Disable button and show loading
+            searchBtn.disabled = true;
+            searchBtn.innerHTML = '⏳ Translating...';
+            resultsDiv.innerHTML = '<div class="loading"><div class="spinner"></div><p>Searching...</p></div>';
+
+            try {
+                if (currentMode === 'static') {
+                    await handleStaticSearch(searchInput, targetLanguage);
+                } else {
+                    await handleAISearch(searchInput, targetLanguage);
+                }
+            } catch (error) {
+                showError('An error occurred. Please try again.');
+                console.error(error);
+            } finally {
+                searchBtn.disabled = false;
+                searchBtn.innerHTML = '🔍 Translate';
+            }
+        }
+
+        async function handleStaticSearch(searchInput, targetLanguage) {
+            const resultsDiv = document.getElementById('results');
+            
+            // Search in database
+            const translation = languageDatabase[searchInput];
+            
+            if (translation && translation[targetLanguage]) {
+                const data = translation[targetLanguage];
+                displayResult(searchInput, targetLanguage, data, false);
+            } else {
+                resultsDiv.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">😔</div>
+                        <h3>Word Not Found</h3>
+                        <p>Sorry, "${searchInput}" is not in our current database for ${targetLanguage}.</p>
+                        <p style="margin-top: 1rem; color: var(--forest-green); font-weight: 600;">
+                            Try switching to AI-Powered mode for unlimited translations!
+                        </p>
+                        <button class="btn btn-primary" style="margin-top: 1rem;" onclick="document.getElementById('aiModeBtn').click()">
+                            🤖 Switch to AI Mode
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        async function handleAISearch(searchInput, targetLanguage) {
+            const resultsDiv = document.getElementById('results');
+            
+            try {
+                const response = await fetch("https://api.anthropic.com/v1/messages", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        model: "claude-sonnet-4-20250514",
+                        max_tokens: 1000,
+                        messages: [{
+                            role: "user",
+                            content: `You are a Cameroonian language expert. Translate the word or phrase "${searchInput}" to ${targetLanguage}.
+
+Provide the response in this exact JSON format:
+{
+  "translation": "the translated word",
+  "phonetic": "phonetic spelling in English characters",
+  "example": "example sentence in ${targetLanguage} with English translation",
+  "category": "the category (greetings, family, food, etc.)",
+  "cultural_context": "interesting cultural information about this word, its usage, or significance in Cameroonian culture"
+}
+
+Be accurate and provide authentic ${targetLanguage} translations. If you're not certain about the translation, indicate that in the cultural_context field.`
+                        }]
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.content && data.content[0] && data.content[0].text) {
+                    let jsonText = data.content[0].text.trim();
+                    // Remove markdown code blocks if present
+                    jsonText = jsonText.replace(/```json\n?/g, '').replace(/```\n?/g, '');
+                    
+                    const translationData = JSON.parse(jsonText);
+                    displayResult(searchInput, targetLanguage, translationData, true);
+                } else {
+                    throw new Error('Invalid AI response');
+                }
+            } catch (error) {
+                console.error('AI Translation Error:', error);
+                resultsDiv.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">⚠️</div>
+                        <h3>AI Service Unavailable</h3>
+                        <p>We couldn't connect to the AI translation service. Please try static mode or try again later.</p>
+                        <button class="btn btn-primary" style="margin-top: 1rem;" onclick="document.getElementById('staticModeBtn').click()">
+                            📚 Switch to Static Mode
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        function displayResult(originalWord, targetLang, data, isAI) {
+            const resultsDiv = document.getElementById('results');
+            const modeBadge = isAI ? '<span class="ai-badge">AI Generated</span>' : '';
+            
+            resultsDiv.innerHTML = `
+                <div class="result-card">
+                    <div class="result-header">
+                        <div>
+                            <span class="original-word">${originalWord}</span>
+                            ${modeBadge}
+                            <span class="category-badge">${data.category || 'general'}</span>
+                        </div>
+                        <button class="favorite-btn" onclick="toggleFavorite()" title="Add to favorites">
+                            ${isFavorite ? '❤️' : '🤍'}
+                        </button>
+                    </div>
+
+                    <div class="translation-display">
+                        <div class="translated-word">${data.translation}</div>
+                        <div class="phonetic">${data.phonetic}</div>
+                        <p style="margin-top: 0.5rem; color: var(--brown);">
+                            <strong>Language:</strong> ${targetLang.charAt(0).toUpperCase() + targetLang.slice(1)}
+                        </p>
+                    </div>
+
+                    <div class="audio-controls">
+                        <button class="play-button" onclick="speakWord('${originalWord}')" title="Play pronunciation">
+                            ▶️
+                        </button>
+                        <div class="audio-visualizer" id="visualizer">
+                            ${Array(20).fill('<div class="audio-bar"></div>').join('')}
+                        </div>
+                    </div>
+
+                    <div class="example-sentence">
+                        <strong>📝 Example Usage:</strong>
+                        ${data.example}
+                    </div>
+
+                    ${data.cultural_context ? `
+                    <div class="cultural-context">
+                        <strong>🌍 Cultural Context:</strong>
+                        ${data.cultural_context}
+                    </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        function speakWord(word) {
+            // Use Web Speech API for demonstration
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(word);
+                utterance.rate = 0.8;
+                utterance.pitch = 1.0;
+                
+                // Animate visualizer
+                const bars = document.querySelectorAll('.audio-bar');
+                bars.forEach((bar, index) => {
+                    setTimeout(() => {
+                        bar.classList.add('active');
+                        setTimeout(() => bar.classList.remove('active'), 500);
+                    }, index * 50);
+                });
+                
+                speechSynthesis.speak(utterance);
+            } else {
+                alert('Text-to-speech is not supported in your browser.');
+            }
+        }
+
+        function toggleFavorite() {
+            isFavorite = !isFavorite;
+            const btn = document.querySelector('.favorite-btn');
+            btn.innerHTML = isFavorite ? '❤️' : '🤍';
+            
+            if (isFavorite) {
+                showNotification('Added to favorites! ❤️');
+            }
+        }
+
+        function showError(message) {
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = `
+                <div class="empty-state">
+                    <div class="empty-state-icon">⚠️</div>
+                    <h3>Oops!</h3>
+                    <p>${message}</p>
+                </div>
+            `;
+        }
+
+        function clearResults() {
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = `
+                <div class="empty-state">
+                    <div class="empty-state-icon">💬</div>
+                    <h3>Start Your Language Journey</h3>
+                    <p>Enter a word above to see its translation!</p>
+                </div>
+            `;
+        }
+
+        function showNotification(message) {
+            // Simple notification (you can enhance this)
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: var(--forest-green);
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+                z-index: 10000;
+                animation: slideIn 0.3s ease;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // AI Chat Assistant
+        document.getElementById('chatSendBtn').addEventListener('click', handleChatMessage);
+        document.getElementById('chatInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleChatMessage();
+        });
+
+        async function handleChatMessage() {
+            const chatInput = document.getElementById('chatInput');
+            const chatResponse = document.getElementById('chatResponse');
+            const chatBtn = document.getElementById('chatSendBtn');
+            const message = chatInput.value.trim();
+
+            if (!message) return;
+
+            chatBtn.disabled = true;
+            chatBtn.textContent = '⏳ Thinking...';
+            chatResponse.classList.remove('hidden');
+            chatResponse.innerHTML = '<div class="loading"><div class="spinner"></div></div>';
+
+            try {
+                const response = await fetch("https://api.anthropic.com/v1/messages", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        model: "claude-sonnet-4-20250514",
+                        max_tokens: 1000,
+                        messages: [{
+                            role: "user",
+                            content: `You are a helpful Cameroonian language and culture expert. Answer this question: "${message}". 
+
+Provide helpful, accurate information about Cameroonian languages, culture, pronunciation tips, or language learning advice. Be friendly and encouraging.`
+                        }]
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.content && data.content[0] && data.content[0].text) {
+                    chatResponse.innerHTML = `<p><strong>🤖 AI Assistant:</strong></p><p>${data.content[0].text}</p>`;
+                } else {
+                    throw new Error('Invalid response');
+                }
+            } catch (error) {
+                console.error('Chat Error:', error);
+                chatResponse.innerHTML = '<p style="color: #dc3545;">Sorry, I couldn\'t process that request. Please try again.</p>';
+            } finally {
+                chatBtn.disabled = false;
+                chatBtn.textContent = 'Send';
+                chatInput.value = '';
+            }
+        }
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>"
